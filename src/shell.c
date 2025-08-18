@@ -25,6 +25,18 @@ const char *display_shell() {
         "sed 's/Yet another shell, version //'");
   } else if (strncmp(name, "tsch", strlen("tsch")) == 0) {
     ver = run_command_s("tcsh --version | sed 's/tcsh //' | sed 's/ .*$//'");
+  } else if (strncmp(name, "csh", strlen("csh")) == 0) {
+    ver = run_command_s("csh --version | head -1 | sed 's/csh //' | sed 's/ .*$//'");
+  } else if (strncmp(name, "fish", strlen("fish")) == 0) {
+    ver = run_command_s("fish --version | sed 's/fish, version //'");
+  } else if (strncmp(name, "dash", strlen("dash")) == 0) {
+    ver = run_command_s("dash -c 'echo $DASH_VERSION'");
+  } else if (strncmp(name, "ash", strlen("ash")) == 0) {
+    ver = run_command_s("ash --version | head -1 | sed 's/.*ash //' | sed 's/ .*$//'");
+  } else if (strncmp(name, "mksh", strlen("mksh")) == 0) {
+    ver = run_command_s("mksh -c 'echo $KSH_VERSION' | sed 's/.*MIRBSD KSH //' | sed 's/ .*$//'");
+  } else if (strncmp(name, "sh", strlen("sh")) == 0) {
+    ver = run_command_s("sh --version | head -1");
   } else {
     ver = NULL;
   }
