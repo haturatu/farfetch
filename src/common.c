@@ -10,7 +10,7 @@ long long int run_command_lld(const char *command) {
 
   FILE *p = popen(command, "r");
   if (!p) {
-    fprintf(stderr, "コマンドを実効に失敗: %s", command);
+    fprintf(stderr, "コマンドを実行に失敗: %s", command);
     return 0;
   }
 
@@ -31,7 +31,7 @@ const char *run_command_s(const char *command) {
 
   FILE *p = popen(command, "r");
   if (!p) {
-    fprintf(stderr, "コマンドを実効に失敗: %s", command);
+    fprintf(stderr, "コマンドを実行に失敗: %s", command);
     return NULL;
   }
 

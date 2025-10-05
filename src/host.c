@@ -15,7 +15,7 @@ const char *run_host_command(const char *command) {
 
   FILE *p = popen(command, "r");
   if (!p) {
-    fprintf(stderr, "ホストコマンドを実効に失敗: %s", command);
+    fprintf(stderr, "ホストコマンドを実行に失敗: %s", command);
     return NULL;
   }
 
@@ -140,7 +140,7 @@ void display_host_model() {
 
   FILE *p = popen("kextstat | grep -F -e \"FakeSMC\" -e \"VirtualSMC\"", "r");
   if (!p) {
-    fprintf(stderr, "ホストコマンドを実効に失敗");
+    fprintf(stderr, "ホストコマンドを実行に失敗");
     return;
   }
 

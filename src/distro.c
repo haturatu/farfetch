@@ -48,7 +48,7 @@ const char *display_distro() {
 
   FILE *p = popen(cmd, "r");
   if (!p) {
-    fprintf(stderr, "ディストロを見つけられるコマンドを実効に失敗: %s", cmd);
+    fprintf(stderr, "ディストロを見つけられるコマンドを実行に失敗: %s", cmd);
     return NULL;
   }
 
