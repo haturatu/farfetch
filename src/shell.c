@@ -35,8 +35,6 @@ const char *display_shell() {
     ver = run_command_s("ash --version | head -1 | sed 's/.*ash //' | sed 's/ .*$//'");
   } else if (strncmp(name, "mksh", strlen("mksh")) == 0) {
     ver = run_command_s("mksh -c 'echo $KSH_VERSION' | sed 's/.*MIRBSD KSH //' | sed 's/ .*$//'");
-  } else if (strncmp(name, "sh", strlen("sh")) == 0) {
-    ver = run_command_s("sh --version | head -1");
   } else {
     ver = NULL;
   }
